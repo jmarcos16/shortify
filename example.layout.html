@@ -1,0 +1,419 @@
+<!doctype html>
+<html class="dark" lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Shortify - Modern Link Shortener</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link href="https://fonts.googleapis.com" rel="preconnect" />
+        <link
+            crossorigin=""
+            href="https://fonts.gstatic.com"
+            rel="preconnect"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+            rel="stylesheet"
+        />
+        <script>
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: '#EA2831',
+                            'background-light': '#f8f6f6',
+                            'background-dark': '#211111',
+                        },
+                        fontFamily: { display: 'Inter' },
+                        borderRadius: {
+                            DEFAULT: '0.5rem',
+                            lg: '1rem',
+                            xl: '1.5rem',
+                            full: '9999px',
+                        },
+                    },
+                },
+            };
+        </script>
+        <style>
+            .material-symbols-outlined {
+                font-variation-settings:
+                    'FILL' 0,
+                    'wght' 400,
+                    'GRAD' 0,
+                    'opsz' 24;
+            }
+            @keyframes growLink {
+                0% {
+                    transform: scaleX(0);
+                    opacity: 0;
+                }
+                30% {
+                    opacity: 1;
+                }
+                100% {
+                    transform: scaleX(1);
+                }
+            }
+            @keyframes bounceSeed {
+                0%,
+                100% {
+                    transform: translateY(0) rotate(0deg);
+                }
+                25% {
+                    transform: translateY(-10px) rotate(5deg);
+                }
+                50% {
+                    transform: translateY(0) rotate(-5deg);
+                }
+                75% {
+                    transform: translateY(-5px) rotate(3deg);
+                }
+            }
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+        </style>
+    </head>
+    <body
+        class="bg-background-dark font-display text-neutral-300 antialiased"
+        style="
+            background-image: radial-gradient(
+                circle at top,
+                hsl(210 17% 12%),
+                hsl(210 24% 8%)
+            );
+        "
+    >
+        <div class="relative flex min-h-screen w-full flex-col">
+            <div class="flex h-full grow flex-col">
+                <div
+                    class="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-5 sm:px-6 lg:px-8"
+                >
+                    <header
+                        class="flex items-center justify-between border-b border-solid border-neutral-800 py-4 whitespace-nowrap"
+                    >
+                        <div class="flex items-center gap-3 text-white">
+                            <div class="size-5">
+                                <svg
+                                    fill="none"
+                                    viewBox="0 0 48 48"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <g clip-path="url(#clip0_6_330)">
+                                        <path
+                                            clip-rule="evenodd"
+                                            d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z"
+                                            fill="currentColor"
+                                            fill-rule="evenodd"
+                                        ></path>
+                                    </g>
+                                    <defs>
+                                        <clipPath id="clip0_6_330">
+                                            <rect
+                                                fill="white"
+                                                height="48"
+                                                width="48"
+                                            ></rect>
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+                            </div>
+                            <h2
+                                class="text-lg leading-tight font-bold tracking-[-0.015em] text-white"
+                            >
+                                Shortify
+                            </h2>
+                        </div>
+                        <div class="flex flex-1 justify-end">
+                            <div class="flex items-center gap-6">
+                                <a
+                                    class="text-sm leading-normal font-medium text-neutral-300 transition-colors hover:text-white"
+                                    href="#"
+                                    >Log In</a
+                                >
+                                <a
+                                    class="text-sm leading-normal font-medium text-neutral-300 transition-colors hover:text-white"
+                                    href="#"
+                                    >Sign Up</a
+                                >
+                            </div>
+                        </div>
+                    </header>
+                    <main
+                        class="flex flex-1 flex-col items-center justify-center py-16 sm:py-24"
+                    >
+                        <div class="flex w-full flex-col items-center gap-12">
+                            <div
+                                class="flex w-full flex-col items-center gap-8 text-center"
+                            >
+                                <div class="flex flex-col gap-2">
+                                    <h1
+                                        class="text-4xl leading-tight font-black tracking-tighter text-transparent sm:text-5xl md:text-6xl"
+                                        style="
+                                            background-image: linear-gradient(
+                                                to bottom,
+                                                white,
+                                                #a7a7a7
+                                            );
+                                            -webkit-background-clip: text;
+                                            background-clip: text;
+                                        "
+                                    >
+                                        The shortest path to your destination.
+                                    </h1>
+                                    <h2
+                                        class="text-base leading-normal font-normal text-neutral-400 sm:text-lg"
+                                    >
+                                        A fast, modern, and reliable link
+                                        shortening tool.
+                                    </h2>
+                                </div>
+                                <div class="w-full max-w-xl">
+                                    <div
+                                        class="flex h-14 w-full flex-1 items-stretch rounded-lg border border-neutral-800 bg-neutral-900/40 transition-all focus-within:border-primary/80 focus-within:ring-2 focus-within:ring-primary/50"
+                                    >
+                                        <div
+                                            class="flex items-center justify-center pl-4"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-neutral-500"
+                                                >link</span
+                                            >
+                                        </div>
+                                        <input
+                                            class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden border-0 bg-transparent px-3 text-base leading-normal font-normal text-white placeholder:text-neutral-500 focus:ring-0 focus:outline-0"
+                                            placeholder="Paste your long URL here..."
+                                            value=""
+                                        />
+                                        <div
+                                            class="flex items-center justify-center pr-2"
+                                        >
+                                            <button
+                                                class="flex h-10 min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded bg-white px-5 text-sm leading-normal font-bold tracking-wide text-black transition-colors hover:bg-neutral-200"
+                                            >
+                                                <span class="truncate"
+                                                    >Shorten</span
+                                                >
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hidden" id="loadingState">
+                                <div
+                                    class="flex flex-col items-center justify-center gap-6 py-20 text-center"
+                                >
+                                    <div
+                                        class="relative flex h-24 w-full max-w-xs items-center justify-center"
+                                    >
+                                        <div
+                                            class="absolute bottom-0 left-1/2 size-8 -translate-x-1/2 rounded-full bg-green-500 shadow-lg"
+                                            style="
+                                                animation: bounceSeed 2s
+                                                    ease-in-out infinite;
+                                            "
+                                        ></div>
+                                        <div
+                                            class="absolute bottom-1/2 left-1/2 h-1 w-0 origin-left -translate-x-1/2 rounded-full bg-yellow-400"
+                                            style="
+                                                animation: growLink 2s ease-out
+                                                    forwards;
+                                                animation-delay: 0.5s;
+                                                width: 150px;
+                                                transform-origin: center left;
+                                            "
+                                        ></div>
+                                        <div
+                                            class="material-symbols-outlined absolute right-1/2 bottom-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-yellow-200 opacity-0"
+                                            style="
+                                                animation: fadeIn 0.5s ease-out
+                                                    forwards;
+                                                animation-delay: 2.2s;
+                                            "
+                                        >
+                                            link
+                                        </div>
+                                    </div>
+                                    <p
+                                        class="text-xl font-medium text-neutral-300"
+                                        style="
+                                            animation: fadeIn 0.5s ease-out
+                                                forwards;
+                                            animation-delay: 2.5s;
+                                        "
+                                    >
+                                        Brewing your link, almost there!
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="w-full max-w-xl p-4" id="resultState">
+                                <div
+                                    class="bg-background-dark/30 flex flex-col items-start justify-between gap-4 rounded-lg border border-neutral-800 p-5 sm:flex-row sm:items-center"
+                                >
+                                    <div
+                                        class="flex flex-col gap-1 overflow-hidden"
+                                    >
+                                        <p
+                                            class="text-sm leading-normal font-normal text-neutral-400"
+                                        >
+                                            Your short link is ready:
+                                        </p>
+                                        <p
+                                            class="truncate text-base leading-tight font-bold text-white"
+                                        >
+                                            your.domain/abc123
+                                        </p>
+                                    </div>
+                                    <button
+                                        class="flex h-10 w-full flex-shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded bg-neutral-800 px-4 text-sm leading-normal font-medium text-neutral-200 transition-colors hover:bg-neutral-700 sm:w-auto"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined mr-2 text-base"
+                                            >content_copy</span
+                                        >
+                                        <span class="truncate">Copy</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mt-8 w-full">
+                                <div class="flex flex-col items-start gap-4">
+                                    <h3 class="text-xl font-bold text-white">
+                                        History
+                                    </h3>
+                                    <div
+                                        class="bg-background-dark/30 flex w-full flex-col divide-y divide-neutral-800 overflow-hidden rounded-lg border border-neutral-800"
+                                    >
+                                        <div
+                                            class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center"
+                                        >
+                                            <div
+                                                class="flex flex-1 flex-col gap-1 overflow-hidden"
+                                            >
+                                                <p
+                                                    class="truncate text-base leading-tight font-medium text-white"
+                                                >
+                                                    your.domain/g4h5j6
+                                                </p>
+                                                <p
+                                                    class="truncate text-sm leading-normal font-normal text-neutral-400"
+                                                >
+                                                    https://github.com/tailwindlabs/tailwindcss/releases/tag/v3.4.3
+                                                </p>
+                                            </div>
+                                            <button
+                                                class="flex h-10 w-full flex-shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded bg-neutral-800 px-4 text-sm leading-normal font-medium text-neutral-200 transition-colors hover:bg-neutral-700 sm:w-auto"
+                                            >
+                                                <span
+                                                    class="material-symbols-outlined mr-2 text-base"
+                                                    >content_copy</span
+                                                >
+                                                <span class="truncate"
+                                                    >Copy</span
+                                                >
+                                            </button>
+                                        </div>
+                                        <div
+                                            class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center"
+                                        >
+                                            <div
+                                                class="flex flex-1 flex-col gap-1 overflow-hidden"
+                                            >
+                                                <p
+                                                    class="truncate text-base leading-tight font-medium text-white"
+                                                >
+                                                    your.domain/k9l8m7
+                                                </p>
+                                                <p
+                                                    class="truncate text-sm leading-normal font-normal text-neutral-400"
+                                                >
+                                                    https://vercel.com/docs/storage/vercel-postgres/limits
+                                                </p>
+                                            </div>
+                                            <button
+                                                class="flex h-10 w-full flex-shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded bg-neutral-800 px-4 text-sm leading-normal font-medium text-neutral-200 transition-colors hover:bg-neutral-700 sm:w-auto"
+                                            >
+                                                <span
+                                                    class="material-symbols-outlined mr-2 text-base"
+                                                    >content_copy</span
+                                                >
+                                                <span class="truncate"
+                                                    >Copy</span
+                                                >
+                                            </button>
+                                        </div>
+                                        <div
+                                            class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center"
+                                        >
+                                            <div
+                                                class="flex flex-1 flex-col gap-1 overflow-hidden"
+                                            >
+                                                <p
+                                                    class="truncate text-base leading-tight font-medium text-white"
+                                                >
+                                                    your.domain/a1b2c3
+                                                </p>
+                                                <p
+                                                    class="truncate text-sm leading-normal font-normal text-neutral-400"
+                                                >
+                                                    https://www.figma.com/community/file/123456789/design-system-example
+                                                </p>
+                                            </div>
+                                            <button
+                                                class="flex h-10 w-full flex-shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded bg-neutral-800 px-4 text-sm leading-normal font-medium text-neutral-200 transition-colors hover:bg-neutral-700 sm:w-auto"
+                                            >
+                                                <span
+                                                    class="material-symbols-outlined mr-2 text-base"
+                                                    >content_copy</span
+                                                >
+                                                <span class="truncate"
+                                                    >Copy</span
+                                                >
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                    <footer class="flex flex-col gap-6 py-10 text-center">
+                        <div
+                            class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4"
+                        >
+                            <a
+                                class="text-sm leading-normal font-normal text-neutral-400 transition-colors hover:text-white"
+                                href="#"
+                                >Terms</a
+                            >
+                            <a
+                                class="text-sm leading-normal font-normal text-neutral-400 transition-colors hover:text-white"
+                                href="#"
+                                >Privacy</a
+                            >
+                            <a
+                                class="text-sm leading-normal font-normal text-neutral-400 transition-colors hover:text-white"
+                                href="#"
+                                >About</a
+                            >
+                        </div>
+                        <p
+                            class="text-sm leading-normal font-normal text-neutral-500"
+                        >
+                            © 2024 Shortify. All Rights Reserved.
+                        </p>
+                    </footer>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

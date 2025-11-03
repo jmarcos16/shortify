@@ -3,20 +3,33 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreUrlRequest;
-use App\Http\Requests\UpdateUrlRequest;
 use App\Models\Url;
 use Inertia\Inertia;
 
 class UrlController extends Controller
 {
-    public function index()
+    /**
+     * Display a listing of the resource.
+     * 
+     * @return \Inertia\Response
+     */
+    public function index(): \Inertia\Response
     {
         return Inertia::render('Shorten/Index');
     }
     
-    public function store(StoreUrlRequest $request)
+    /**
+     * Store a newly created shortened URL in storage.
+     * 
+     * @param \App\Http\Requests\StoreUrlRequest $request
+     * @return \Inertia\Response
+     * @throws \Illuminate\Validation\ValidationException
+     */
+    public function store(StoreUrlRequest $request): \Inertia\Response
     {
         $validated = $request->validated();
+
+        sleep(3); // Simula um processamento demorado
 
         do {
             $short_url = substr(str_shuffle('0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'), 0, 6);
@@ -32,7 +45,13 @@ class UrlController extends Controller
         ]);
     }
 
-    public function redirect(string $short_url)
+    /**
+     * Redirect to the original URL based on the short URL.
+     * 
+     * @param string $short_url
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function redirect(string $short_url): \Illuminate\Http\RedirectResponse
     {
         $url = Url::where('short_url', $short_url)->firstOrFail();
         $url->increment('click_count');
